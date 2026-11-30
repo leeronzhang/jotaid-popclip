@@ -91,6 +91,9 @@ class ClipTests(unittest.TestCase):
              str(PACKAGE / "Config.yaml")], capture_output=True, text=True, check=True)
         config = json.loads(result.stdout)
         self.assertEqual(config["icon"], "jotaid.svg")
+        rationale = config.get("shellScriptRationale", "")
+        self.assertIsInstance(rationale, str)
+        self.assertGreaterEqual(len(rationale.strip()), 20)
         for edit in ("0", "1"):
             visible = [action for action in config["actions"]
                        if all(not item.startswith("option-editbeforesaving=") or item.endswith("=" + edit)

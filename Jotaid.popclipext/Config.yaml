@@ -19,6 +19,10 @@ icon: jotaid.svg
 # though development happens against a current build.
 popclip version: 4151
 macos version: "14.0"
+shellScriptRationale: >-
+  Uses /usr/bin/open -g to hand off jotaid://clip-note URLs in the background
+  without bringing Jotaid to the foreground during silent Inbox clipping, which
+  PopClip's JavaScript openUrl API cannot do.
 
 # The extension does nothing without the app: every clipping is handed to
 # Jotaid over its `jotaid://` URL scheme. Declaring this keeps the action out

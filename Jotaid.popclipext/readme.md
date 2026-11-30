@@ -2,7 +2,7 @@
 
 Select text anywhere on macOS, click **Jotaid** in the PopClip bar, and the selection lands in
 your Jotaid **Inbox** — with the page title, link, source app and capture time recorded
-underneath it.
+underneath it. Hold **⌥ Option** while clicking to open the saved note as a desktop **Sticky Jot**.
 
 ```markdown
 The part you selected, kept verbatim.
@@ -77,17 +77,29 @@ The extension is a thin wrapper over a deep link that anything can call — Shor
 Alfred, a cron job:
 
 ```
-jotaid://clip-note?text=<required>&title=&url=&app=&bundle=&mode=silent|ask
+jotaid://clip-note?text=<required>&title=&url=&app=&bundle=&mode=silent|ask|sticky
 ```
 
 All values are percent-encoded. The app treats every field as untrusted: it strips control
 characters, collapses metadata to a single line, caps lengths and drops any source URL that is
 not a safely openable `https:` address. A missing or empty `text` means the link is ignored.
 
-`mode` picks between saving silently and opening the editor; anything missing or unrecognised
-means `silent`. `bundle` is the source app's bundle identifier, described above — a value
-outside `[A-Za-z0-9.-]` is dropped rather than trimmed, since a truncated identifier names a
-*different* app.
+`mode` picks between saving silently (`silent`), opening the editing window (`ask`), or saving
+and opening a desktop Sticky Jot (`sticky`); anything missing or unrecognised means `silent`.
+`bundle` is the source app's bundle identifier, described above — a value outside
+`[A-Za-z0-9.-]` is dropped rather than trimmed, since a truncated identifier names a *different*
+app.
+
+## Send to Sticky Jot
+
+*Needs Jotaid 1.2.12 or later. Older versions save to the Inbox silently instead of opening a
+sticky note.*
+
+Hold **⌥ Option** and click the **Jotaid** icon to save a new note in Inbox and open it as a
+desktop sticky note. Each click creates a separate note. **Keep formatting** and **Include
+source** apply to both destinations; **Edit before saving** applies only to a normal Inbox click.
+Hover over the single Jotaid icon to see both gestures in its tooltip (English, Simplified
+Chinese or Traditional Chinese, following your preferred language).
 
 ## Troubleshooting
 
@@ -112,15 +124,9 @@ installed. Install the app, then select some text again.
 
 ## Changelog
 
+**1.1** — Added **⌥ Option-click** to save and open the clipping directly as a desktop Sticky Jot
+(requires Jotaid 1.2.12 or later), updated the single-icon tooltip in English / Simplified
+Chinese / Traditional Chinese, and added `shellScriptRationale` for PopClip directory submission.
+
 **1.0** — First release: clipping to the Inbox with source and capture time, silently or
 through the editing window.
-
-## Send to Sticky Jot
-
-Hold **⌥ Option** and click the **Jotaid** icon to save a new note in Inbox and open it as a desktop sticky
-note. Each click creates a separate note. Keep formatting and Include source
-apply to both destinations; Edit before saving applies only to a normal Inbox click.
-Hover over the single Jotaid icon to see both gestures in its tooltip (English,
-Simplified Chinese or Traditional Chinese, following your preferred language).
-This action requires a Jotaid version supporting `jotaid://clip-note?mode=sticky`;
-older versions save to Inbox silently instead of opening a sticky note.
